@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRACE</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>TRACE</h1>
+      <p>Tray-level multi-specimen insect digitisation from image sequences: SAM3-MOT, identity-consistent specimen datasets, camera poses, and Gaussian reconstruction.</p>
+      <div class="links">
+        <a class="button" href="https://github.com/collaborative-work-space/trace">Code</a>
+        <a class="button" href="#pipeline">Pipeline</a>
+        <a class="button" href="#evaluation">Evaluation</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="pipeline">
+      <h2>Pipeline</h2>
+      <div class="flow">
+        <div class="step"><strong>Acquire</strong>Tray-level video or image sequence.</div>
+        <div class="step"><strong>Segment</strong>SAM3 prompt-based masklet propagation.</div>
+        <div class="step"><strong>Track</strong>Persistent multi-object specimen identities.</div>
+        <div class="step"><strong>Refine</strong>Appearance consensus removes identity-inconsistent views.</div>
+        <div class="step"><strong>Stage</strong>Occupancy-normalized Strict40 crops.</div>
+        <div class="step"><strong>Reconstruct</strong>COLMAP/VGGT poses and Gaussian Splatting.</div>
+      </div>
+    </section>
+
+    <section id="evaluation">
+      <h2>Dataset Generation Evaluation</h2>
+      <div class="metrics">
+        <div class="metric"><strong>Appearance cohesion</strong>Measures whether a track contains the same specimen across views.</div>
+        <div class="metric"><strong>Crop stability</strong>Measures whether the specimen occupies a consistent crop region.</div>
+        <div class="metric"><strong>View coverage</strong>Measures whether retained views span the capture trajectory.</div>
+        <div class="metric"><strong>Reconstruction readiness</strong>Counts tracks with at least eight valid views.</div>
+      </div>
+    </section>
+
+    <section id="usage">
+      <h2>Usage</h2>
+      <pre><code>python src/run_trace_pipeline.py \
+  --source-dir data/camera_11 \
+  --output-root outputs/camera_11 \
+  --prompt insect</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    TRACE research code release. Data, checkpoints, and private review artifacts are not included.
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

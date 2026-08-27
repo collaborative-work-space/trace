@@ -1,0 +1,8 @@
+numpy
+opencv-python
+pillow
+pillow-heif
+tqdm
+scikit-image
+scipy
+
