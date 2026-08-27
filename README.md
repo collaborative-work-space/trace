@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://collaborative-work-space.github.io/trace/">Project Page(private)</a>
+  <a href="https://collaborative-work-space.github.io/trace/">Project Page</a>
 </p>
 
 ## 📌 Overview
