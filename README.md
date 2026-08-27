@@ -1,43 +1,23 @@
 <h1 align="center">TRACE: Tray-Level Reconstruction and Automated Collection digitisation of Entomological specimens</h1>
 
 <p align="center">
-  Automated multi-specimen insect digitisation from tray-level image or video captures.
+  <a href="https://people.csiro.au/r/a/ahalya-ravendran">Ahalya Ravendran</a>, 
+  <a href="https://people.csiro.au/p/m/madhawa-perera">Madhawa Perera</a>, 
+  <a href="https://ieeexplore.ieee.org/author/315963702412879">Feng Xu</a>,
+  <a href="https://people.csiro.au/z/h/hu1-zhang">Hu Zhang</a>, 
+  <a href="https://people.csiro.au/P/L/Lars-Petersson">Lars Petersson</a>, 
+  <a href="https://people.csiro.au/W/D/Dadong-Wang">Dadong Wang</a>, 
+  <a href="https://people.csiro.au/L/X/Xun-Li">Xun Li</a>
 </p>
 
 <p align="center">
-  <a href="https://collaborative-work-space.github.io/trace/">Project Page</a>
+  <a href="https://collaborative-work-space.github.io/trace/">Project Page(private)</a>
 </p>
 
-## Overview
-
+## 📌 Overview
 **TRACE** is an end-to-end pipeline for converting a tray-level image sequence into per-specimen reconstruction datasets. It uses prompt-driven SAM3 video segmentation and multi-object tracking to segment insects across views, refines track identities using appearance consensus, exports one dataset per specimen, normalizes crops for small-object reconstruction, estimates camera poses with COLMAP and VGGT fallback, and reconstructs each specimen using Gaussian Splatting.
 
-The repository contains the paper implementation scripts in a sanitized, path-agnostic form. It does not include private datasets, trained checkpoints, cluster logs, or absolute filesystem paths.
-
-## Pipeline
-
-```text
-Input tray video or image folder
-↓
-Frame staging and optional HEIC conversion
-↓
-SAM3 prompt-based multi-object segmentation and mask propagation
-↓
-Raw per-object masked dataset export
-↓
-Appearance-consensus identity refinement
-↓
-Occupancy-normalized Strict40 crop generation
-↓
-Camera pose estimation: COLMAP first, VGGT fallback
-↓
-Gaussian reconstruction: cinematic Gaussian / splatfacto-style training
-↓
-Web-viewable reconstruction and optional label crop/fusion outputs
-```
-
 ## Environment Setup
-
 Create a Python environment with the core dependencies:
 
 ```bash
@@ -47,23 +27,18 @@ pip install -r requirements.txt
 ```
 
 Install these external tools separately:
-
 - [SAM3](https://github.com/facebookresearch/sam3), with a compatible video predictor checkpoint.
 - [COLMAP](https://colmap.github.io/) for feature matching and sparse reconstruction.
-- A Gaussian Splatting backend such as nerfstudio/splatfacto or the cinematic Gaussian training script used in your environment.
-- Optional HEIC support through `pillow-heif` or ImageMagick.
+- [NerfStudio](https://docs.nerf.studio/quickstart/installation.html) for a Gaussian Splatting backend 
 
 Set the SAM3 checkpoint path before running segmentation:
-
 ```bash
 export SAM3_CHECKPOINT=/path/to/sam3.pt
 export PYTHONPATH=/path/to/sam3:${PYTHONPATH}
 ```
 
 ## Quick Start
-
-### 1. Run SAM3-MOT on a tray folder
-
+### 1. For SAM3-based segmentation
 ```bash
 python src/run_sam3_video_mot_folder.py \
   --source-dir data/camera_11 \
@@ -73,18 +48,7 @@ python src/run_sam3_video_mot_folder.py \
   --min-mean-area-ratio 0.001
 ```
 
-This writes:
-
-```text
-outputs/camera_11/raw_mot/
-├── mot_masks/object_*/
-├── mot_masked_datasets/insect_*/images/
-├── mot_qc_overlays/
-└── reports/
-```
-
-### 2. Refine identities by appearance consensus
-
+### 2. For refining identities based on appearance consensus individually
 ```bash
 python src/filter_mot_tracks_consensus.py \
   --source-dir data/camera_11 \
@@ -98,22 +62,7 @@ python src/filter_mot_tracks_consensus.py \
   --output-size 512
 ```
 
-### 3. Build Strict40 reconstruction datasets
-
-```bash
-python src/stage_cropped_masked_insect_dataset.py \
-  --source-dataset outputs/camera_11/consensus_tracks/datasets/track_000_consensus \
-  --output-dataset outputs/camera_11/strict40_datasets/track_000_consensus_crop512_strict40 \
-  --crop-size 512 \
-  --target-mask-ratio 0.40 \
-  --min-output-mask-ratio 0.40 \
-  --drop-below-min-output-mask-ratio
-```
-
-### 4. Estimate poses and reconstruct
-
-TRACE uses COLMAP first and VGGT as a fallback. The public wrapper stages the dataset, runs the pose backend, and calls your configured Gaussian reconstruction command.
-
+### 3. For reconstruction with poses generated from COLMAP with VGGT as a fallback
 ```bash
 python src/run_masked_specimen_reconstruction.py \
   --source-dataset outputs/camera_11/strict40_datasets/track_000_consensus_crop512_strict40 \
@@ -124,19 +73,6 @@ python src/run_masked_specimen_reconstruction.py \
   --densify-until-iter 12000 \
   --opacity-reset-interval 3000
 ```
-
-## Dataset Quality Evaluation
-
-The paper evaluates TRACE as a dataset-generation pipeline, not only as a reconstruction backend. To reproduce the dataset-quality ablation:
-
-```bash
-python src/summarize_dataset_quality.py \
-  --outputs-root outputs \
-  --summary-json outputs/trace_dataset_quality_summary.json \
-  --summary-csv outputs/trace_dataset_quality_summary.csv
-```
-
-This reports appearance cohesion, temporal mask consistency, crop stability, viewpoint coverage, image retention, and the percentage of tracks with at least eight valid views.
 
 ## Repository Structure
 
@@ -153,26 +89,12 @@ trace/
 └── README.md
 ```
 
-## Notes On Data And Checkpoints
-
-This repository intentionally does not include:
-
-- private insect tray images or videos
-- SAM3 checkpoints
-- Gaussian reconstruction checkpoints
-- Slurm logs or institution-specific paths
-- manuscript review-copy metadata
-
-Users should place their own image sequences under `data/` and configure external model/tool paths through command-line arguments or environment variables.
-
 ## Citation
-
 If this repository helps your research, please cite the TRACE paper:
-
 ```bibtex
 @inproceedings{trace2026,
   title={TRACE: Towards Scalable Tray-Level Insect Digitisation},
-  author={Anonymous},
+  author={Ahalya Ravendran, Madhawa Perera, Feng Xu, Hu Zhang, Lars Petersson, Dadong Wang, and Xun Li},
   booktitle={DICTA},
   year={2026}
 }
