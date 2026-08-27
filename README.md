@@ -31,12 +31,6 @@ Install these external tools separately:
 - [COLMAP](https://colmap.github.io/) for feature matching and sparse reconstruction.
 - [NerfStudio](https://docs.nerf.studio/quickstart/installation.html) for a Gaussian Splatting backend 
 
-Set the SAM3 checkpoint path before running segmentation:
-```bash
-export SAM3_CHECKPOINT=/path/to/sam3.pt
-export PYTHONPATH=/path/to/sam3:${PYTHONPATH}
-```
-
 ## Quick Start
 ### 1. For SAM3-based segmentation
 ```bash
