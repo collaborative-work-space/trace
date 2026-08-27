@@ -39,46 +39,29 @@
   <section id="method">
     <h2 class="section-title">Methodology</h2>
     <div class="method-block">
-      <img src="images/architecturepng.png" alt="Pipeline Figure" class="pipeline-img">
+      <img src="images/trace-method.png" alt="Pipeline Figure" class="pipeline-img">
       <p class="method-text">
-        LUNA extends state-of-the-art Panoptic Lifting with two complementary components: (1) Geometry-aware depth supervision, combining an absolute depth error term and a gradient smoothness term to enforce spatial consistency and semantic fidelity when RGB cues alone become unreliable; and (2) Fast adaptive multitask optimization, which learns per-task weights across the photometric, geometric, semantic, instance, and segment-consistency objectives during training, emoving the need for manually tuned loss weights.
+        The proposed pipeline converts a tray-level image sequence into reconstruction-ready datasets for individual insects. It uses prompt-driven video segmentation to detect and track insects, appearance consensus to remove inconsistent observations, adaptive camera pose estimation, and mask-aware Gaussian reconstruction to generate individual 3D insect models.
       </p>
     </div>
   </section>
 
     <!-- Experiments -->
-  <section id="experiments">  
+  <section id="instance segmentation">  
     <h2 class="section-title">Experiments</h2>
     <div class="experiment-block">
-      <img src="images/experiment.png" alt="Experiment Figure" class="experiment-img">
+      <img src="images/trace-results.png" alt="Segmentation" class="experiment-img">
     </div>
     </div>
     
   <!-- Results -->
-<section id="results">
+<section id="label reconstruction">
   <h2 class="section-title">Results</h2>
-
   <div class="result-block">
-    <div>
       <img
-        src="images/result.png"
-        alt="Qualitative results"
+        src="images/trace-label.png"
+        alt="Label Reults"
       >
-    </div>
-
-    <div>
-      <img
-        src="images/quant.png"
-        alt="Quantitative results"
-      >
-    </div>
-
-    <p class="method-text">
-      LUNA is evaluated on a systematically degraded version of the
-      Replica dataset (six indoor scenes, three levels each of Gaussian
-      noise and motion blur) and consistently outperforms Panoptic
-      Lifting and restoration-augmented baselines.
-    </p>
   </div>
 </section>
 
