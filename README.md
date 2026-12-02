@@ -56,6 +56,32 @@ python src/filter_mot_tracks_consensus.py \
   --output-size 512
 ```
 
+#### Identity-refinement descriptor
+
+TRACE uses a lightweight, mask-conditioned appearance-and-shape descriptor for
+identity refinement. SAM3 supplies the foreground mask, but its learned image
+embedding is not reused at this stage. For each masked crop, TRACE concatenates:
+
+| Cue | Representation | Dimensions | Weight |
+| --- | --- | ---: | ---: |
+| Colour distribution | L1-normalized HSV histograms: 32 hue, 16 saturation, and 16 value bins | 64 | 2.0 |
+| Colour statistics | Mean and standard deviation of each CIELAB channel | 6 | 1.5 |
+| Mask geometry | Foreground extent, log aspect ratio, and image-area ratio | 3 | 0.35 |
+| Silhouette | Area-resized `16 x 16` foreground mask | 256 | 0.10 by default |
+
+This produces a 329-dimensional descriptor. After applying the cue weights, the
+complete vector is L2-normalized, so the descriptor dot product is cosine
+similarity. TRACE connects observation pairs whose similarity is at least
+`0.80`, selects the largest and most internally coherent connected component,
+computes its medoid, and retains observations with similarity of at least
+`0.82` to that medoid. The deliberately weak silhouette weight reduces
+sensitivity to viewpoint-dependent changes in wings, legs, and antennae.
+
+This component is a conservative consistency filter rather than a general
+cross-sequence re-identification model. It is training-free and interpretable;
+learned insect-specific appearance representations can be substituted in future
+work for trays containing visually near-identical specimens.
+
 ### 3. For reconstruction with poses generated from COLMAP with VGGT as a fallback
 ```bash
 python src/run_masked_specimen_reconstruction.py \
